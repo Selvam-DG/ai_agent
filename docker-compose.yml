@@ -1,0 +1,27 @@
+version: "3.9"
+services:
+  backend:
+    build: ./api
+    container_name: ai_agent_backend_v1
+    env_file:
+      - ./api/.env
+    ports:
+      - "8082:8082"
+    restart: unless-stopped
+    networks:
+      - ai_agent_network
+
+  frontend:
+    build: ./frontend
+    container_name: ai_agent_frontend_v1
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
+    networks:
+      - ai_agent_network
+
+networks:
+  ai_agent_network:
+    driver: bridge
